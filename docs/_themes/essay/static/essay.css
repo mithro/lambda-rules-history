@@ -325,6 +325,22 @@ html:not(.js) figure .legend { display: none; }
 .article a.footnote-reference.joined { padding-left: 0; }
 .article a.headerlink { display: inline-block; min-height: 40px; min-width: 24px; line-height: 40px; vertical-align: middle; }
 
+/* ---------- Large screens: fill the width instead of leaving wide empty margins ----------
+   The text column keeps a readable line length (about 75 characters); on large screens the
+   whole page is scaled up so text, rail and figures grow together, and wide figures use the
+   space to the right of the text. */
+@media (min-width: 1100px) {
+  :root { --measure: 740px; --z: 1; }
+  .page { grid-template-columns: 1fr 230px 56px minmax(0, var(--measure)) 1fr; }
+  /* wide figures run from the text's left edge to 16px short of the window's right edge
+     (zoom multiplies every length, so divide the viewport share by --z) */
+  .wide { width: min(1060px, calc(50vw / var(--z) + (var(--measure) - 230px - 56px) / 2 - 16px / var(--z))); }
+}
+@media (min-width: 1300px) { :root { --z: 1.1; } .page { zoom: 1.1; } }
+@media (min-width: 1600px) { :root { --z: 1.22; --measure: 780px; } .page { zoom: 1.22; } }
+@media (min-width: 1880px) { :root { --z: 1.3; --measure: 800px; } .page { zoom: 1.3; } }
+@media (min-width: 2300px) { :root { --z: 1.5; --measure: 800px; } .page { zoom: 1.5; } }
+
 /* ---------- λ, the design-rule unit, always in the accent colour ---------- */
 .lam { color: var(--accent); font-weight: 600; }
 .diagram svg text tspan.lam, .diagram svg tspan.lam { fill: var(--accent); font-weight: 700; }
