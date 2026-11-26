@@ -134,6 +134,16 @@ h1:hover a.headerlink, h2:hover a.headerlink, h3:hover a.headerlink { visibility
 }
 .article div.admonition p.admonition-title::after { content: none; }
 .article div.admonition ul { padding-left: 1.1rem; }
+/* At a glance: label column + answer, one row per question */
+.article div.admonition dl { display: grid; grid-template-columns: 9.5em 1fr; gap: .55rem 1.2rem; margin: .2rem 0 .8rem; }
+.article div.admonition dt { font-weight: 700; color: var(--ink); margin: 0; }
+.article div.admonition dd { margin: 0; color: var(--ink-soft); }
+.article div.admonition dd > p { margin: 0; }
+.article div.admonition dd a { white-space: nowrap; }
+@media (max-width: 640px) {
+  .article div.admonition dl { grid-template-columns: 1fr; gap: 0; }
+  .article div.admonition dt { margin-top: .6rem; }
+}
 
 /* ---------- Figures ---------- */
 .article figure, .article .figure { margin: 2.2rem 0; padding: 0; }
@@ -350,6 +360,7 @@ html:not(.js) figure .legend { display: none; }
 .diagram[data-diagram="drift"] svg tspan.lam { fill: inherit; font-weight: inherit; }
 
 @media print {
+  .article div.admonition dl { grid-template-columns: 7.5em 1fr; gap: 2pt 8pt; }
   .article aside.footnote > a.fn-back { display: none; }
   @page { size: A4; margin: 13mm 15mm 14mm; }
   .topbar, .progress, .toc-rail, .toc-drop, .controls, .site-footer, a.headerlink { display: none !important; }

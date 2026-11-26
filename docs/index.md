@@ -21,10 +21,25 @@ Every chip starts as a drawing: coloured rectangles, one colour per manufacturin
 λ rules replaced those lists with ratios. Every width and gap became a small whole multiple of one length, λ (lambda), which for the factories of the day came to about half the smallest feature they could print.[^conway2012][^harris] To build the same design in a better factory, you changed λ and nothing else. The idea came out of [Lynn Conway](https://en.wikipedia.org/wiki/Lynn_Conway) and [Carver Mead](https://en.wikipedia.org/wiki/Carver_Mead)'s work at Xerox PARC and Caltech.[^conway2012][^lyon1981]
 
 :::{admonition} At a glance
-- **Why λ was invented:** to separate chip *design* from chip *manufacturing*. Every rule became a whole number of λ, about half the smallest feature, so people outside chip companies could learn the rules quickly and their designs would survive the next factory upgrade. [The rules](#sec-ratios)
-- **What it cost:** mainly area. Rounding every rule up to whole λ made layouts larger than a factory's own rules allowed: about 27% wider wiring at λ = 0.5 µm, and about 2.7 times the area for one 180 nm logic gate drawn for this article (derived figures). That mattered for products, not for prototypes. [What λ cost](#sec-cost)
-- **When it was used:** from 1978 (λ = 3 µm, in an MIT course); in industry from 3 µm nMOS processes in the late 1970s to about 0.7 µm CMOS processes in the early 1990s; in university rule sets down to λ = 0.09 µm in 2000. [SCMOS](#sec-scmos)
-- **Why it stopped:** below about one micron, different rules stopped shrinking at the same rate, so one λ either wasted area or needed exceptions; then printing below the wavelength of light needed rules no list of widths and gaps could express. [Why it stopped](#sec-stopped)
+:class: glance
+
+What λ is
+: One length, about half the smallest feature a factory could print. Every layout rule is a whole number of λ: poly lines are 2λ wide, which is 6 µm at λ = 3 µm and 1.2 µm at λ = 0.6 µm. [→ The rules](#sec-ratios)
+
+Why it was invented
+: To separate design from manufacturing. A two-page rulebook newcomers could learn, and one drawing any factory could make by setting λ. [→ One drawing](#sec-shrink)
+
+Who used it
+: University and lab teams on shared wafers (RISC I and II, the Geometry Engine), and industry for layout until about 0.7 µm. [→ What people built](#sec-chips)
+
+What it cost
+: Area. Wiring about 27–29% wider in two textbook examples, and about 2.7 times the area for one logic gate drawn for this article. Gates kept their real length; the wiring delay was never measured. Fine for prototypes, too costly for products. [→ What λ cost](#sec-cost)
+
+When
+: From 1978 (λ = 3 µm) to the early 1990s in industry; university rule sets went down to λ = 0.09 µm in 2000. [→ SCMOS](#sec-scmos)
+
+Why it stopped
+: Below about one micron, rules stopped shrinking together, so one λ either wasted area or needed exceptions; printing below the wavelength of light then needed rules about shapes, not widths and gaps. [→ Why it stopped](#sec-stopped)
 :::
 
 (sec-timeline)=
@@ -33,7 +48,7 @@ Every chip starts as a drawing: coloured rectangles, one colour per manufacturin
 {.timeline}
 - [1977]{.yr} By her account, Conway devises λ-based rules at Xerox PARC while working with Mead's group at Caltech.[^conway2012] [→ The rules](#sec-ratios)
 - [1978]{.yr} The first shared chip of student λ designs: 19 projects from an MIT course, at λ = 3 µm.[^conway2012] [→ Access](#sec-access)
-- [1979]{.yr} Mead and Conway's textbook *Introduction to VLSI Systems* teaches the rules; 82 projects from 124 designers are made at λ = 2.5 µm.[^conway2012][^mpcadventures] [→ Access](#sec-access)
+- [1979]{.yr} Mead and Conway's textbook [*Introduction to VLSI Systems*](https://openlibrary.org/works/OL4625992W) teaches the rules; 82 projects from 124 designers are made at λ = 2.5 µm.[^conway2012][^mpcadventures] [→ Access](#sec-access)
 - [1981]{.yr} λ becomes the interface: MOSIS takes designs in the Mead–Conway rules at λ = 2.5 µm and asks factories to support its rules.[^cohen1981] [→ Access](#sec-access)
 - [1981–84]{.yr} Berkeley's RISC I is drawn at λ = 2 µm; one RISC II layout is made at λ = 2 µm and 1.5 µm on two different lines.[^riscerl1982][^risc2jssc1984] [→ One drawing](#sec-shrink)
 - [1984]{.yr} Berkeley's Magic editor checks λ rules while you draw; CMOS rules "scalable from 3 microns to 1.2 microns" appear.[^magic1984][^isi1984] [→ Software](#sec-tools)
