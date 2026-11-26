@@ -58,6 +58,19 @@
   });
   // join adjacent footnote markers with commas; mark "not offered" cells
   [].forEach.call(document.querySelectorAll('a.footnote-reference'),function(a){var p=a.previousSibling;if(p&&p.nodeType===1&&p.classList.contains('footnote-reference'))a.classList.add('joined');});
+  // footnotes: add a "back to text" link that returns to the marker the reader clicked
+  var lastRef={};
+  [].forEach.call(document.querySelectorAll('aside.footnote'),function(fn){
+    var first=fn.querySelector('span.backrefs a, span.label a');
+    var back=document.createElement('a');back.className='fn-back';back.textContent='\u21a9 Back to text';
+    back.href=first?first.getAttribute('href'):'#';back.setAttribute('aria-label','Back to where this source is cited');
+    fn.appendChild(back);
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a.footnote-reference');if(!a||!a.id)return;
+    var fn=document.getElementById((a.getAttribute('href')||'').slice(1));
+    var back=fn&&fn.querySelector('a.fn-back');if(back)back.href='#'+a.id;
+  });
   [].forEach.call(document.querySelectorAll('table.numeric td'),function(td){if(/^\s*not offered\s*$/.test(td.textContent))td.classList.add('na');});
   var drop=document.querySelector('.toc-drop');
   if(drop){drop.addEventListener('click',function(e){if(e.target.closest('a'))drop.removeAttribute('open');});

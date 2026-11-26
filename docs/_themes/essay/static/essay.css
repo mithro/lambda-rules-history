@@ -194,14 +194,19 @@ h1:hover a.headerlink, h2:hover a.headerlink, h3:hover a.headerlink { visibility
 .article a.footnote-reference:hover { text-decoration: underline; }
 .article hr.footnotes-sep { display: none; }
 .article hr.docutils { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0 1rem; }
-.article aside.footnote-list, .article dl.footnote { font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--ink-soft); display: grid; grid-template-columns: max-content 1fr; gap: .2rem .7rem; }
-.article aside.footnote { display: contents; }
+.article aside.footnote-list, .article dl.footnote { font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+/* each note is its own box (not display: contents) so a link to it can scroll to it */
+.article aside.footnote { display: grid; grid-template-columns: 2.2em 1fr; column-gap: .7rem; margin: 0 0 .2rem; scroll-margin-top: 84px; border-radius: 4px; }
+.article aside.footnote > a.fn-back { display: none; grid-column: 2; justify-self: start; font-size: 13px; color: var(--link); text-decoration: none; margin: -.2rem 0 .4rem; }
+.article aside.footnote > a.fn-back:hover { text-decoration: underline; }
+.article aside.footnote:target { background: var(--accent-soft); }
+.article aside.footnote:target > a.fn-back { display: inline-block; padding: .2rem 0; }
+.article a.footnote-reference { scroll-margin-top: 120px; }
 .article aside.footnote > span.label { color: var(--ink-soft); font-weight: 600; text-align: right; padding-right: 0; }
 .article aside.footnote > span.label .fn-bracket { display: none; }
 .article aside.footnote > span.label a { color: inherit; text-decoration: none; }
 .article aside.footnote > span.backrefs { display: none; }
 .article aside.footnote > p { margin: 0 0 .35rem; grid-column: 2; }
-.article aside.footnote:target > p { background: var(--accent-soft); }
 .article aside.footnote a { word-break: break-word; }
 
 /* ---------- Footer ---------- */
@@ -345,6 +350,7 @@ html:not(.js) figure .legend { display: none; }
 .diagram[data-diagram="drift"] svg tspan.lam { fill: inherit; font-weight: inherit; }
 
 @media print {
+  .article aside.footnote > a.fn-back { display: none; }
   @page { size: A4; margin: 13mm 15mm 14mm; }
   .topbar, .progress, .toc-rail, .toc-drop, .controls, .site-footer, a.headerlink { display: none !important; }
   html, body { background: #fff; }
